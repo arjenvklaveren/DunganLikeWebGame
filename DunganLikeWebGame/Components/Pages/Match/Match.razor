@@ -1,0 +1,47 @@
+@page "/match/{matchId}"
+@using DunganLikeWebGame.Interfaces
+@using DunganLikeWebGame.Entities
+
+@inject IMatchService matchService;
+@inject NavigationManager navigationManager;
+
+<p>@matchId</p>
+
+@if(match != null) {
+    @foreach(Move move in match.Moves) {
+        <p>Move with puck: @move.UsedPuckId</p>
+    }
+}
+
+<button onclick="@MakeMove">Make move!</button>
+
+@code {
+    [Parameter]
+    public string? matchId { get; set; }
+
+    Entities.Match? match;
+
+    //TODO FIND ALTERNATIVE THAN LOADING MATCH ON LOAD (LIKE VIEW MODEL IDK)
+    protected async override Task OnInitializedAsync()
+    {
+        if (matchId == null) navigationManager.NavigateTo("/", true);
+        await LoadMatch();
+        if (match == null) navigationManager.NavigateTo("/", true);
+    }
+
+    async Task LoadMatch() {
+        match = await matchService.GetMatchById(int.Parse(matchId!));
+    }
+
+    async void MakeMove() {
+
+        await matchService.MakeMove(
+            new Move()
+            {
+                MatchId = match!.Id,
+                UserId = 2,
+                UsedPuckId = 0
+            }
+        );
+    }
+}

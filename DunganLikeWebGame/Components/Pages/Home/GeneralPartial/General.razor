@@ -1,0 +1,36 @@
+@using DunganLikeWebGame.Entities
+@using DunganLikeWebGame.Interfaces
+@using System.Linq;
+@inject IMatchService matchService;
+
+<h3>General</h3>
+<button onclick="@EstablishMatch">Establish Match</button>
+
+@foreach(Match match in matches) {
+    <div>
+
+        <p>Match: @match.Id</p>
+        <a class="btn btn-secondary" href="/match/@match.Id">Open</a>
+        <hr>
+    </div>
+}
+
+@code {
+    List<Match> matches = new List<Match>();
+
+    protected async override Task OnInitializedAsync()
+    {
+        await GetMatches();
+    }
+
+    async Task GetMatches() {
+        matches = (await matchService.GetAllMatchesByUserId(2)).ToList();
+    }
+
+    async Task EstablishMatch() {
+        await matchService.EstablishMatch(new Entities.User() {
+            Id = 2,
+            Rating = 1000
+        });
+    }
+}

@@ -1,6 +1,11 @@
 using DunganLikeWebGame.Components;
 using DunganLikeWebGame.Contexts;
+using DunganLikeWebGame.Extensions;
+using DunganLikeWebGame.Interfaces;
+using DunganLikeWebGame.Repositories;
+using DunganLikeWebGame.Services;
 using Microsoft.EntityFrameworkCore;
+using MudBlazor.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,12 +13,38 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
+builder.Services.AddCascadingAuthenticationState();
+
 builder.Services.AddDbContext<MainDbContext>(options =>
 {
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"));
 });
 
-//builder.Services.AddControllers();
+//Repositories
+builder.Services.AddScoped<IAccountRepository, AccountRepository>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IMatchRepository, MatchRepository>();
+builder.Services.AddScoped<IMoveRepository, MoveRepository>();
+
+//Services
+builder.Services.AddScoped<IAccountService, AccountService>();
+builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IMatchService, MatchService>();
+
+builder.Services.AddControllers();
+
+builder.Services.AddMudServices();
+
+builder.Services.AddHttpClient();
+
+builder.Services
+    .AddAuthentication("AuthCookie")
+    .AddCookie("AuthCookie", options =>
+    {
+        options.LoginPath = "/login";
+        options.ExpireTimeSpan = TimeSpan.FromDays(30);
+        options.SlidingExpiration = true;
+    });
 
 var app = builder.Build();
 
@@ -25,14 +56,22 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+app.UseAuthentication();
+app.UseAuthorization();
+
 app.UseHttpsRedirection();
 
 app.UseAntiforgery();
 
-//app.MapControllers();
+app.MapControllers();
 
 app.MapStaticAssets();
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
+
+app.MapStaticAssets();
+
+app.MapMinimalApiEndpoints();
+
 
 app.Run();

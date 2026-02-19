@@ -1,0 +1,59 @@
+@page "/"
+
+@using DunganLikeWebGame.Components.Pages.Home.GeneralPartial
+@using DunganLikeWebGame.Components.Pages.Home.InventoryPartial
+@using DunganLikeWebGame.Components.Pages.Home.LootCratesPartial
+@using DunganLikeWebGame.Components.Pages.Home.OverviewPartial
+@using DunganLikeWebGame.Entities
+@using DunganLikeWebGame.Interfaces
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Components.Authorization
+
+@inject IUserService userService;
+
+<PageTitle>Home</PageTitle>
+
+<AuthorizeView>
+    <Authorized>
+        Authorized
+    </Authorized>
+    <NotAuthorized>
+        Not authorized
+    </NotAuthorized>
+</AuthorizeView>
+
+<h1>Home</h1>
+
+<MudTabs Elevation="2" Rounded="true" ApplyEffectsToContainer="true" PanelClass="pa-6">
+
+    <MudTabPanel Text="General">
+        <General/>
+    </MudTabPanel>
+
+    <MudTabPanel Text="Overview">
+        <Overview/>
+    </MudTabPanel>
+
+    <MudTabPanel Text="Inventory">
+        <Inventory/>
+    </MudTabPanel>
+
+    <MudTabPanel Text="Loot Crates">
+        <LootCrates/>
+    </MudTabPanel>
+
+</MudTabs>
+
+@code {
+
+    User? testUser;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadTestUser();
+    }
+
+    async Task LoadTestUser() {
+        //testUser = await userService.FindUser(1);
+    }
+}

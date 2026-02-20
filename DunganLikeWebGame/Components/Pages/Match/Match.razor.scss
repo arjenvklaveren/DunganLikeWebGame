@@ -1,0 +1,16 @@
+.inventory-container {
+    display: flex;
+    flex-direction: row;
+
+    .puck-container {
+        border: solid 2px black;
+
+        &.selectedPuck {
+            border-color: red;
+        }
+
+        &:hover {
+            cursor: pointer;
+        }
+    }
+}

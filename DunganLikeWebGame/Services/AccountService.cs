@@ -32,6 +32,8 @@ namespace DunganLikeWebGame.Services
             //TODO REPLACE WITH TOKEN
             if (Argon2.Verify(account.Password, loginDTO.Password))
             {
+                int userId = (await userRepository.GetByAccountId(account.Id))!.Id;
+                loginDTO.Id = userId;
                 return loginDTO;
             }
             else throw new Exception("Wrong password!");

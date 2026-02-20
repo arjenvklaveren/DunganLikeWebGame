@@ -3,23 +3,49 @@
 @using DunganLikeWebGame.Entities
 
 @inject IMatchService matchService;
+@inject IInventoryService inventoryService;
 @inject NavigationManager navigationManager;
 
 <p>@matchId</p>
 
-@if(match != null) {
-    @foreach(Move move in match.Moves) {
-        <p>Move with puck: @move.UsedPuckId</p>
+@if (match != null)
+{
+    @foreach (Move move in match.Moves)
+    {
+        <p>Move with puck: @move.UsedPuckId by user: @move.UserId</p>
+    }
+
+    @if(IsCurrentTurn()){
+        <h4>Your turn</h4>
+    }
+    else {
+        <h4>Their turn</h4>
+    }
+    
+    @if (userPucks != null && IsCurrentTurn())
+    {
+        <div class="inventory-container">
+            @foreach (Puck puck in userPucks)
+            {
+                <div class="@(puck.Id == selectedPuck?.Id ? "selectedPuck puck-container" : "puck-container")" @onclick="() => SelectPuck(puck)">
+                    <p>@puck.PuckDefinition!.Name</p>
+                    <img src=@puck.PuckDefinition.ImageUrl/>
+                </div>
+            }
+        </div>
+        <button disabled="@(selectedPuck == null)" class="btn btn-primary" onclick="@MakeMove">Make move!!!</button>
     }
 }
 
-<button onclick="@MakeMove">Make move!</button>
 
 @code {
     [Parameter]
     public string? matchId { get; set; }
 
     Entities.Match? match;
+    List<Puck>? userPucks;
+
+    Puck? selectedPuck;
 
     //TODO FIND ALTERNATIVE THAN LOADING MATCH ON LOAD (LIKE VIEW MODEL IDK)
     protected async override Task OnInitializedAsync()
@@ -27,21 +53,51 @@
         if (matchId == null) navigationManager.NavigateTo("/", true);
         await LoadMatch();
         if (match == null) navigationManager.NavigateTo("/", true);
+        await LoadInventory();
     }
 
     async Task LoadMatch() {
         match = await matchService.GetMatchById(int.Parse(matchId!));
     }
 
-    async void MakeMove() {
-
-        await matchService.MakeMove(
-            new Move()
-            {
-                MatchId = match!.Id,
-                UserId = 2,
-                UsedPuckId = 0
-            }
-        );
+    async Task LoadInventory() {
+        userPucks = await inventoryService.GetAllUserPucks(new User()
+        {
+            Id = AppConstants.CurrentTestUserId,
+            Rating = 1000
+        });
     }
+
+    void SelectPuck(Puck puck) {
+        if (selectedPuck == puck)
+        {
+            selectedPuck = null;
+            return;
+        }
+        selectedPuck = puck;
+    }
+
+    async Task MakeMove()
+    {
+
+        if (selectedPuck == null) return;
+
+        try
+        {
+            await matchService.MakeMove(
+                new Move()
+                {
+                    MatchId = match!.Id,
+                    UserId = AppConstants.CurrentTestUserId,
+                    UsedPuckId = selectedPuck.Id
+                }
+            );
+        }
+        catch
+        {
+
+        }
+    }
+
+    bool IsCurrentTurn() => match?.Moves.LastOrDefault()?.UserId != AppConstants.CurrentTestUserId;
 }

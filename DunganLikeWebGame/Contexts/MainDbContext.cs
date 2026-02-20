@@ -21,7 +21,7 @@ namespace DunganLikeWebGame.Contexts
             //User
             modelBuilder.Entity<User>()
                 .HasOne(a => a.Account)
-                .WithOne() //No reverse navigation
+                .WithOne() 
                 .HasForeignKey<User>(u => u.AccountId);
 
             modelBuilder.Entity<User>()
@@ -32,13 +32,13 @@ namespace DunganLikeWebGame.Contexts
             //Match
             modelBuilder.Entity<Match>()
                 .HasOne(u => u.ParticipantUserOne)
-                .WithOne()
-                .HasForeignKey<Match>(m => m.ParticipantOneUserId);
+                .WithMany()
+                .HasForeignKey(m => m.ParticipantOneUserId);
 
             modelBuilder.Entity<Match>()
                 .HasOne(u => u.ParticipantUserTwo)
-                .WithOne()
-                .HasForeignKey<Match>(m => m.ParticipantTwoUserId);
+                .WithMany()
+                .HasForeignKey(m => m.ParticipantTwoUserId);
 
             modelBuilder.Entity<Match>()
                 .HasMany(m => m.Moves)

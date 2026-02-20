@@ -24,12 +24,12 @@
     }
 
     async Task GetMatches() {
-        matches = (await matchService.GetAllMatchesByUserId(2)).ToList();
+        matches = (await matchService.GetAllMatchesByUserId(AppConstants.CurrentTestUserId)).ToList();
     }
 
     async Task EstablishMatch() {
         await matchService.EstablishMatch(new Entities.User() {
-            Id = 2,
+            Id = AppConstants.CurrentTestUserId,
             Rating = 1000
         });
     }

@@ -29,5 +29,10 @@ namespace DunganLikeWebGame.Repositories
                 .FirstOrDefaultAsync(u => u.Id == id);
             return user;
         }
+
+        public async Task<User?> GetByAccountId(int id)
+        {
+            return await context.Users.Where(x => x.AccountId == id).FirstOrDefaultAsync();
+        }
     }
 }

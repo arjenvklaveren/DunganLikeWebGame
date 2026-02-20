@@ -1,4 +1,5 @@
 @page "/"
+@attribute [Authorize]
 
 @using DunganLikeWebGame.Components.Pages.Home.GeneralPartial
 @using DunganLikeWebGame.Components.Pages.Home.InventoryPartial
@@ -9,13 +10,15 @@
 @using Microsoft.AspNetCore.Authorization
 @using Microsoft.AspNetCore.Components.Authorization
 
+@inject AuthenticationStateProvider authStateProvider;
+
 @inject IUserService userService;
 
 <PageTitle>Home</PageTitle>
 
 <AuthorizeView>
-    <Authorized>
-        Authorized
+    <Authorized Context="authState">
+        Welcome, @authState.User.Identity!.Name ID: @authState.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value
     </Authorized>
     <NotAuthorized>
         Not authorized
@@ -43,17 +46,3 @@
     </MudTabPanel>
 
 </MudTabs>
-
-@code {
-
-    User? testUser;
-
-    protected override async Task OnInitializedAsync()
-    {
-        await LoadTestUser();
-    }
-
-    async Task LoadTestUser() {
-        //testUser = await userService.FindUser(1);
-    }
-}

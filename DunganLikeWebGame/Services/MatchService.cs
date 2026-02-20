@@ -53,6 +53,13 @@ namespace DunganLikeWebGame.Services
         public async Task<Move> MakeMove(Move move)
         {
             Match? match = await GetMatchById(move.MatchId);
+            Move? mostRecentMove = match!.Moves.LastOrDefault();
+
+            if (mostRecentMove != null && mostRecentMove.UserId == move.UserId)
+            {
+                throw new Exception("Not your turn!");
+            }
+
             await moveRepository.Add(move);
             return move;
         }

@@ -5,5 +5,11 @@ namespace DunganLikeWebGame.Objects.Enums
         Earth,
         Fire,
         Water,
+
+        OnePlaceHolder,
+        TwoPlaceHolder,
+        ThreePlaceHolder,
+
+        SpecialPlaceholder
     }
 }

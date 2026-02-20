@@ -1,3 +1,31 @@
+@using DunganLikeWebGame.Entities
+@using DunganLikeWebGame.Interfaces
+@inject IInventoryService inventoryService;
+
 <h3>Inventory</h3>
 
-<img src="/Images/DunganTest1.jpg" />
+@if(userPucks != null) {
+    @foreach(Puck puck in userPucks) {
+        <div>
+            <p>@puck.PuckDefinition!.Name</p>
+            <img src=@puck.PuckDefinition.ImageUrl/>
+        </div>
+    }
+}
+
+@code {
+
+    List<Puck>? userPucks;
+
+    protected async override Task OnInitializedAsync()
+    {
+        await LoadInventory();
+    }
+
+    async Task LoadInventory(){
+        userPucks = await inventoryService.GetAllUserPucks(new Entities.User() {
+            Id = AppConstants.CurrentTestUserId,
+            Rating = 1000
+        });
+    }
+}

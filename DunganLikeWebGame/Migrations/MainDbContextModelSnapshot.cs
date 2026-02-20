@@ -71,11 +71,9 @@ namespace DunganLikeWebGame.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ParticipantOneUserId")
-                        .IsUnique();
+                    b.HasIndex("ParticipantOneUserId");
 
-                    b.HasIndex("ParticipantTwoUserId")
-                        .IsUnique();
+                    b.HasIndex("ParticipantTwoUserId");
 
                     b.ToTable("Matches");
                 });
@@ -186,14 +184,14 @@ namespace DunganLikeWebGame.Migrations
             modelBuilder.Entity("DunganLikeWebGame.Entities.Match", b =>
                 {
                     b.HasOne("DunganLikeWebGame.Entities.User", "ParticipantUserOne")
-                        .WithOne()
-                        .HasForeignKey("DunganLikeWebGame.Entities.Match", "ParticipantOneUserId")
+                        .WithMany()
+                        .HasForeignKey("ParticipantOneUserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("DunganLikeWebGame.Entities.User", "ParticipantUserTwo")
-                        .WithOne()
-                        .HasForeignKey("DunganLikeWebGame.Entities.Match", "ParticipantTwoUserId");
+                        .WithMany()
+                        .HasForeignKey("ParticipantTwoUserId");
 
                     b.Navigation("ParticipantUserOne");
 

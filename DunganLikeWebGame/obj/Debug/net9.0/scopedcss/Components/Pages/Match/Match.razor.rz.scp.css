@@ -1,0 +1,13 @@
+.inventory-container[b-l1cdojkji4] {
+  display: flex;
+  flex-direction: row;
+}
+.inventory-container .puck-container[b-l1cdojkji4] {
+  border: solid 2px black;
+}
+.inventory-container .puck-container.selectedPuck[b-l1cdojkji4] {
+  border-color: red;
+}
+.inventory-container .puck-container:hover[b-l1cdojkji4] {
+  cursor: pointer;
+}

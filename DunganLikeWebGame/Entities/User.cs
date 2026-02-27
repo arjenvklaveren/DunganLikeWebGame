@@ -14,6 +14,6 @@ namespace DunganLikeWebGame.Entities
         public Account? Account { get; set; }
 
         //Collection properties
-        public ICollection<Puck> Pucks { get; set; } = [];
+        public ICollection<PuckOwned> Pucks { get; set; } = [];
     }
 }

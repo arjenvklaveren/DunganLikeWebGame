@@ -14,11 +14,16 @@ namespace DunganLikeWebGame.Repositories
             return match;
         }
 
-        public async Task<IReadOnlyList<Match>?> GetAllByUserId(int id)
+        public async Task<IReadOnlyList<Match>?> GetAllByUserId(int id, bool includeConcluded = false)
         {
-            var matches = await context.Matches.Where(x => x.ParticipantOneUserId == id || x.ParticipantTwoUserId == id)
-                .Include(m => m.Moves)
+            var matches = await context.Matches
+                .Where(x =>
+                    (x.ParticipantOneUserId == id || x.ParticipantTwoUserId == id) &&
+                    (includeConcluded || x.Concluded != true)
+                )
+                .Include(m => m.Moves.OrderBy(m => m.Id))
                 .ToListAsync();
+
             return matches;
         }
 
@@ -54,7 +59,15 @@ namespace DunganLikeWebGame.Repositories
 
         public Task<Match?> GetById(int id)
         {
-            return context.Matches.Include(m => m.Moves).FirstOrDefaultAsync(x => x.Id == id);
+            return context.Matches
+                .Include(m => m.Moves.OrderBy(m => m.Id))
+                .ThenInclude(m => m.UsedPuck!)
+                .ThenInclude(p => p.PuckDefinition)
+                .Include(m => m.ParticipantUserOne)
+                .ThenInclude(p => p.Account)
+                .Include(m => m.ParticipantUserTwo)
+                .ThenInclude(p => p.Account)
+                .FirstOrDefaultAsync(x => x.Id == id);
         }
     }
 }

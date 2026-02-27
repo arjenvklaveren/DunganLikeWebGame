@@ -4,5 +4,6 @@ namespace DunganLikeWebGame.Objects.Enums
     {
         FirstToSeven,
         FirstToFive,
+        FirstToThree,
     }
 }

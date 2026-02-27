@@ -5,9 +5,9 @@ namespace DunganLikeWebGame.Services
 {
     public class InventoryService(IInventoryRepository inventoryRepository) : IInventoryService
     {
-        public async Task<List<Puck>> GetAllUserPucks(User user)
+        public async Task<List<PuckOwned>> GetAllUserPucks(User user)
         {
-            return (await inventoryRepository.GetAllUserPucks(user)).ToList();
+            return (await inventoryRepository.GetAllUserPucks(user)).ToList();            
         }
     }
 }

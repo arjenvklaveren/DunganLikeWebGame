@@ -1,5 +1,8 @@
 using DunganLikeWebGame.Entities;
+using DunganLikeWebGame.Helpers;
 using DunganLikeWebGame.Interfaces;
+using DunganLikeWebGame.Objects.DTOs;
+using DunganLikeWebGame.Objects.Enums;
 
 namespace DunganLikeWebGame.Services
 {
@@ -21,9 +24,7 @@ namespace DunganLikeWebGame.Services
             {
                 Match newMatch = new Match
                 {
-                    ParticipantOneScore = 0,
-                    ParticipantTwoScore = 0,
-                    MatchType = Objects.Enums.MatchType.FirstToFive,
+                    MatchType = Objects.Enums.MatchType.FirstToThree,
                     ParticipantOneUserId = user.Id,
                     ParticipantTwoUserId = null,
                 };
@@ -37,30 +38,47 @@ namespace DunganLikeWebGame.Services
             return (await matchRepository.GetAllByUserId(id) ?? new List<Match>()).ToList();
         }
 
-        public async Task<Match?> GetMatchById(int id)
+        public async Task<MatchDTO?> GetMatchById(int id)
         {
             Match? match = await matchRepository.GetById(id);
             if (match == null) throw new Exception("Match not found");
-            return match;
+            return DTOConverterHelper.ToMatchDTO(match);
         }
 
         public async Task<IReadOnlyList<Move>> GetMatchMoves(int matchId, int? userId = null)
         {
-            Match? relevantMatch = await GetMatchById(matchId);
+            MatchDTO? relevantMatch = await GetMatchById(matchId);
             return relevantMatch!.Moves.ToList();
         }
 
         public async Task<Move> MakeMove(Move move)
         {
-            Match? match = await GetMatchById(move.MatchId);
+            Match? match = await matchRepository.GetById(move.MatchId);
+            if (match == null) throw new Exception("Match not found");
+                   
             Move? mostRecentMove = match!.Moves.LastOrDefault();
 
-            if (mostRecentMove != null && mostRecentMove.UserId == move.UserId)
-            {
-                throw new Exception("Not your turn!");
-            }
+            if (match.Concluded) throw new Exception("Match is concluded!");
+            if (mostRecentMove != null && mostRecentMove.UserId == move.UserId) throw new Exception("Not your turn!");
 
             await moveRepository.Add(move);
+
+            var matchScore = MatchHelper.GetMatchScore(DTOConverterHelper.ToMatchDTO(match));
+
+            int targetScore = match.MatchType switch
+            {
+                Objects.Enums.MatchType.FirstToThree => 3,
+                Objects.Enums.MatchType.FirstToFive => 5,
+                Objects.Enums.MatchType.FirstToSeven => 7,
+                _ => int.MaxValue
+            };
+
+            if (matchScore.Item1 >= targetScore || matchScore.Item2 >= targetScore)
+            {
+                match.Concluded = true;
+                await matchRepository.Update(match);
+            }
+
             return move;
         }
     }

@@ -67,7 +67,7 @@ main[b-3g7gz7ij0o] {
   }
   .top-row[b-3g7gz7ij0o], article[b-3g7gz7ij0o] {
     padding-left: 2rem !important;
-    padding-right: 1.5rem !important;
+    padding-right: 2rem !important;
   }
 }
 #blazor-error-ui[b-3g7gz7ij0o] {
@@ -99,6 +99,7 @@ main[b-3g7gz7ij0o] {
 
 main[b-5odmtps538] {
   flex: 1;
+  max-width: 100%;
 }
 
 .sidebar[b-5odmtps538] {
@@ -159,7 +160,7 @@ main[b-5odmtps538] {
   }
   .top-row[b-5odmtps538], article[b-5odmtps538] {
     padding-left: 2rem !important;
-    padding-right: 1.5rem !important;
+    padding-right: 2rem !important;
   }
 }
 #blazor-error-ui[b-5odmtps538] {
@@ -182,10 +183,60 @@ main[b-5odmtps538] {
   right: 0.75rem;
   top: 0.5rem;
 }
+/* _content/DunganLikeWebGame/Components/Pages/Home/GeneralPartial/General.razor.rz.scp.css */
+.match-list-container .match-row[b-surnl27bv3] {
+  background-color: white;
+}
+.match-list-container .match-row.your-turn[b-surnl27bv3] {
+  background-color: red;
+}
+.match-list-container .match-row.their-turn[b-surnl27bv3] {
+  background-color: blue;
+}
+.match-list-container .match-row.no-opponent[b-surnl27bv3] {
+  background-color: green;
+}
+/* _content/DunganLikeWebGame/Components/Pages/Home/Home.razor.rz.scp.css */
+.mud-tab-panel[b-tpe2l53apk] {
+  max-width: 100%;
+}
+/* _content/DunganLikeWebGame/Components/Pages/Home/InventoryPartial/Inventory.razor.rz.scp.css */
+.pucks-container[b-itwk8qv4hf] {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  max-width: 100%;
+  height: auto;
+  flex-wrap: wrap;
+}
+.pucks-container .puck-item[b-itwk8qv4hf] {
+  margin: 2%;
+  max-width: 25%;
+}
+.pucks-container .puck-item img[b-itwk8qv4hf] {
+  width: 100%;
+}
+/* _content/DunganLikeWebGame/Components/Pages/Home/LootCratesPartial/LootCrates.razor.rz.scp.css */
+.lootcrates-container[b-cefu92xa9u] {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.lootcrates-container .lootcrate-box[b-cefu92xa9u] {
+  border: solid 2px black;
+}
+.lootcrates-container .lootcrate-box.selected[b-cefu92xa9u] {
+  border-color: red;
+}
+.lootcrates-container .lootcrate-box:hover[b-cefu92xa9u] {
+  cursor: pointer;
+}
 /* _content/DunganLikeWebGame/Components/Pages/Match/Match.razor.rz.scp.css */
 .inventory-container[b-l1cdojkji4] {
   display: flex;
   flex-direction: row;
+  overflow: scroll;
 }
 .inventory-container .puck-container[b-l1cdojkji4] {
   border: solid 2px black;
@@ -195,4 +246,13 @@ main[b-5odmtps538] {
 }
 .inventory-container .puck-container:hover[b-l1cdojkji4] {
   cursor: pointer;
+}
+
+.match-display-container[b-l1cdojkji4] {
+  display: flex;
+  flex-direction: row;
+}
+.match-display-container .participant-box[b-l1cdojkji4] {
+  flex: 1;
+  border: solid 1px;
 }

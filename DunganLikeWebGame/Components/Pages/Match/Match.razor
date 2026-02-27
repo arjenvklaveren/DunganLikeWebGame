@@ -1,31 +1,53 @@
 @page "/match/{matchId}"
+@using DunganLikeWebGame.Components.SubComponents
+@using DunganLikeWebGame.Helpers
 @using DunganLikeWebGame.Interfaces
 @using DunganLikeWebGame.Entities
+@using DunganLikeWebGame.Objects.DTOs
 
 @inject IMatchService matchService;
 @inject IInventoryService inventoryService;
 @inject NavigationManager navigationManager;
 
-<p>@matchId</p>
+@inject ICurrentAuthUser authUser;
+
+<p>id: @matchId | type: @match?.MatchType | score: @(match != null ? MatchHelper.GetMatchScore(match!) : "()")</p>
 
 @if (match != null)
 {
     @foreach (Move move in match.Moves)
     {
-        <p>Move with puck: @move.UsedPuckId by user: @move.UserId</p>
+        @* <p>Move with puck: @move.UsedPuckId by user: @move.UserId</p> *@
     }
+    
+    <div class="match-display-container">
+        <div class="participant-box participant-one-box">         
+            <MatchParticipantMove 
+                Match=@match 
+                ParticipantName=@match.ParticipantOneUserName 
+                MostRecentMove=@mostRecentMoveParticipantOne 
+                AuthUserId=@authUser.AuthUserId/>
+        </div>
+        <div class="participant-box participant-two-box">
+            <MatchParticipantMove 
+                Match=@match 
+                ParticipantName=@match.ParticipantTwoUserName 
+                MostRecentMove=@mostRecentMoveParticipantTwo 
+                AuthUserId=@authUser.AuthUserId/>
+        </div>
+    </div>
 
     @if(IsCurrentTurn()){
-        <h4>Your turn</h4>
+        <h2>Your turn</h2>
     }
     else {
-        <h4>Their turn</h4>
+        <h2>Their turn</h2>
     }
     
     @if (userPucks != null && IsCurrentTurn())
     {
         <div class="inventory-container">
-            @foreach (Puck puck in userPucks)
+            @foreach (PuckOwned puck in userPucks)
             {
                 <div class="@(puck.Id == selectedPuck?.Id ? "selectedPuck puck-container" : "puck-container")" @onclick="() => SelectPuck(puck)">
                     <p>@puck.PuckDefinition!.Name</p>
@@ -35,40 +57,75 @@
         </div>
         <button disabled="@(selectedPuck == null)" class="btn btn-primary" onclick="@MakeMove">Make move!!!</button>
     }
-}
 
+    @if(match.Moves.Count != 0 && match.Moves.Count % 2 == 0) {
+        <p>Result: @moveResultText</p>
+    }
+}
 
 @code {
     [Parameter]
     public string? matchId { get; set; }
 
-    Entities.Match? match;
-    List<Puck>? userPucks;
+    MatchDTO? match;
+    List<PuckOwned>? userPucks;
 
-    Puck? selectedPuck;
+    PuckOwned? selectedPuck;
 
-    //TODO FIND ALTERNATIVE THAN LOADING MATCH ON LOAD (LIKE VIEW MODEL IDK)
-    protected async override Task OnInitializedAsync()
+    Move? mostRecentMoveParticipantOne;
+    Move? mostRecentMoveParticipantTwo;
+
+    string moveResultText = "";
+
+    protected async override Task OnAfterRenderAsync(bool firstRender)
     {
+        if (!firstRender) return;
+        if (authUser == null || authUser.AuthUserId == null) return;
+
         if (matchId == null) navigationManager.NavigateTo("/", true);
         await LoadMatch();
         if (match == null) navigationManager.NavigateTo("/", true);
+
+        GetMatchState();
         await LoadInventory();
+
+        StateHasChanged();
     }
 
     async Task LoadMatch() {
         match = await matchService.GetMatchById(int.Parse(matchId!));
+        (int, int) matchScore = MatchHelper.GetMatchScore(match!);
+    }
+
+    void GetMatchState()
+    {
+        int? opponentId = match!.ParticipantOneUserId == authUser.AuthUserId ? match.ParticipantTwoUserId : match.ParticipantOneUserId;
+        if (opponentId is null) return;
+
+        IOrderedEnumerable<Move>? reversedMoves = match.Moves.OrderByDescending(m => m.Id); 
+
+        mostRecentMoveParticipantOne = reversedMoves.FirstOrDefault(m => m.UserId == match.ParticipantOneUserId);
+        mostRecentMoveParticipantTwo = reversedMoves.FirstOrDefault(m => m.UserId == match.ParticipantTwoUserId);
+
+        if (match == null || match.Moves.Count == 0 || match.Moves.Count % 2 != 0) return;
+
+        Move? mostRecentMoveUser = reversedMoves.FirstOrDefault(m => m.UserId == authUser.AuthUserId);
+        Move? mostRecentMoveOpponent = reversedMoves.FirstOrDefault(m => m.UserId == opponentId);
+
+        if (mostRecentMoveUser is null || mostRecentMoveOpponent is null) return;
+
+        moveResultText = MatchHelper.ResolveMoves(mostRecentMoveUser, mostRecentMoveOpponent).ToString();
     }
 
     async Task LoadInventory() {
         userPucks = await inventoryService.GetAllUserPucks(new User()
         {
-            Id = AppConstants.CurrentTestUserId,
+            Id = authUser.AuthUserId ?? 0,
             Rating = 1000
         });
     }
 
-    void SelectPuck(Puck puck) {
+    void SelectPuck(PuckOwned puck) {
         if (selectedPuck == puck)
         {
             selectedPuck = null;
@@ -88,10 +145,13 @@
                 new Move()
                 {
                     MatchId = match!.Id,
-                    UserId = AppConstants.CurrentTestUserId,
+                    UserId = authUser. AuthUserId ?? 0,
                     UsedPuckId = selectedPuck.Id
                 }
             );
+
+            GetMatchState();
+            StateHasChanged();
         }
         catch
         {
@@ -99,5 +159,9 @@
         }
     }
 
-    bool IsCurrentTurn() => match?.Moves.LastOrDefault()?.UserId != AppConstants.CurrentTestUserId;
+    bool IsCurrentTurn()
+    {
+        if (match?.Moves.Count == 0) return match.ParticipantOneUserId == authUser.AuthUserId;
+        else return match?.Moves.LastOrDefault()?.UserId != authUser.AuthUserId;
+    }
 }

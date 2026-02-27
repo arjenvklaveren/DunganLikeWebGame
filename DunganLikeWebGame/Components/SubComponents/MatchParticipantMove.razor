@@ -1,0 +1,43 @@
+@using DunganLikeWebGame.Entities
+@using DunganLikeWebGame.Objects.DTOs
+
+<h3>@ParticipantName</h3>
+
+@if((Match.Moves.Count != 0 && Match.Moves.Count % 2 == 0) || (MostRecentMove?.UserId == AuthUserId && IsMoveInRecentTwo())) 
+{
+    <h4>@MostRecentMove?.UsedPuck?.PuckDefinition?.Name</h4>
+    <img src=@MostRecentMove?.UsedPuck?.PuckDefinition?.ImageUrl/>
+}
+else if (Match.Moves.Count == 0 || Match.ParticipantOneUserId != MostRecentMove?.UserId)
+{
+    <h4>None</h4>
+    <img src="/Images/NonePlayed.png"/>
+}
+else 
+{
+    <h4>Played</h4>
+    <img src="/Images/SomethingPlayed.png"/>
+}
+
+@code {
+    [Parameter]
+    public required MatchDTO Match { get; set; }
+    [Parameter]
+    public string? ParticipantName { get; set; }
+    [Parameter]
+    public Move? MostRecentMove { get; set; }
+    [Parameter]
+    public int? AuthUserId { get; set; }
+
+    bool IsMoveInRecentTwo()
+    {
+        if (Match.Moves.Count < 1 || MostRecentMove == null) return false;
+
+        List<Move> reversedMatchMoves = Match.Moves.Reverse().ToList();
+        HashSet<Move> recentMoves = reversedMatchMoves.Count % 2 == 0
+            ? new HashSet<Move> { reversedMatchMoves[0], reversedMatchMoves[1] }
+            : new HashSet<Move> { reversedMatchMoves[0] };
+                
+        return (recentMoves.Contains(MostRecentMove));
+    }
+}

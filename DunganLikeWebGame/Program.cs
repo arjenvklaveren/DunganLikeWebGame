@@ -2,6 +2,7 @@ using DunganLikeWebGame.Components;
 using DunganLikeWebGame.Contexts;
 using DunganLikeWebGame.Extensions;
 using DunganLikeWebGame.Interfaces;
+using DunganLikeWebGame.Objects.Misc;
 using DunganLikeWebGame.Repositories;
 using DunganLikeWebGame.Services;
 using Microsoft.EntityFrameworkCore;
@@ -26,12 +27,17 @@ builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IMatchRepository, MatchRepository>();
 builder.Services.AddScoped<IMoveRepository, MoveRepository>();
 builder.Services.AddScoped<IInventoryRepository, InventoryRepository>();
+builder.Services.AddScoped<ILootCrateRepository, LootCrateRepository>();
 
 //Services
 builder.Services.AddScoped<IAccountService, AccountService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IMatchService, MatchService>();
 builder.Services.AddScoped<IInventoryService, InventoryService>();
+builder.Services.AddScoped<ILootCrateService, LootCrateService>();
+
+//Misc
+builder.Services.AddScoped<ICurrentAuthUser, CurrentAuthUser>();
 
 builder.Services.AddControllers();
 

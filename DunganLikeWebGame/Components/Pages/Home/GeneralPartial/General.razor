@@ -1,35 +1,74 @@
 @using DunganLikeWebGame.Entities
 @using DunganLikeWebGame.Interfaces
 @using System.Linq;
+
 @inject IMatchService matchService;
+@inject IUserService userService;
+@inject ICurrentAuthUser authUser;
 
 <h3>General</h3>
 <button onclick="@EstablishMatch">Establish Match</button>
 
-@foreach(Match match in matches) {
-    <div>
+<div class="match-list-container">
+    @foreach(Match match in matches) {
+        <div class="match-row @TurnClass(match)">
+            <p>Match: @match.Id</p>
+            <a class="btn btn-secondary" href="/match/@match.Id">Open</a>
+            <hr>
+        </div>
+    }
+</div>
 
-        <p>Match: @match.Id</p>
-        <a class="btn btn-secondary" href="/match/@match.Id">Open</a>
-        <hr>
-    </div>
-}
+<div class="leaderboard-list-container">
+    @foreach(User leaderUser in leaderUsers)
+    {
+        <div class="leader-user-row">
+            <span>@leaderUser.Id | @leaderUser.Rating</span>
+        </div>
+    }
+</div>
+
 
 @code {
     List<Match> matches = new List<Match>();
+    List<User> leaderUsers = new List<User>();
 
-    protected async override Task OnInitializedAsync()
+    private string TurnClass(Match match)
     {
+        if (match == null) return string.Empty;
+        if (match.ParticipantTwoUserId == null) return "no-opponent";
+
+        bool isYourTurn;
+
+        if (match.Moves.Count == 0) isYourTurn = match.ParticipantOneUserId == authUser.AuthUserId;
+        else isYourTurn = match.Moves.Last().UserId != authUser.AuthUserId;
+
+        return isYourTurn ? "your-turn" : "their-turn";        
+    }
+
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        if(authUser == null || authUser.AuthUserId == null) return;
+
         await GetMatches();
+        await GetLeaderBoard();
+        StateHasChanged();
     }
 
     async Task GetMatches() {
-        matches = (await matchService.GetAllMatchesByUserId(AppConstants.CurrentTestUserId)).ToList();
+        matches = (await matchService.GetAllMatchesByUserId((int)authUser.AuthUserId!)).ToList();
+        matches = matches.OrderBy(x => x.ParticipantTwoUserId == null).ThenBy(x => x.Moves.LastOrDefault()?.UserId == authUser.AuthUserId).ToList();
+    }
+
+    async Task GetLeaderBoard() {
+        leaderUsers = await userService.GetLeaderBoard(5);
     }
 
     async Task EstablishMatch() {
         await matchService.EstablishMatch(new Entities.User() {
-            Id = AppConstants.CurrentTestUserId,
+            Id = authUser.AuthUserId ?? 0,
             Rating = 1000
         });
     }

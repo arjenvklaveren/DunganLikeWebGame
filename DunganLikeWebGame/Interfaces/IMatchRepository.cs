@@ -6,7 +6,7 @@ namespace DunganLikeWebGame.Interfaces
     {
         public Task<Match?> Create(Match match);
         public Task<Match?> FindInRange(User rating);
-        public Task<IReadOnlyList<Match>?> GetAllByUserId(int id);
+        public Task<IReadOnlyList<Match>?> GetAllByUserId(int id, bool includeConcluded = false);
         public Task<Match?> GetById(int id);
         public Task<Match> Update(Match match);
     }

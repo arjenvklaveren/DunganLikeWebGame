@@ -34,5 +34,10 @@ namespace DunganLikeWebGame.Repositories
         {
             return await context.Users.Where(x => x.AccountId == id).FirstOrDefaultAsync();
         }
+
+        public async Task<List<User>?> GetTopRated(int amount)
+        {
+            return await context.Users.OrderByDescending(x => x.Rating).Take(amount).ToListAsync();
+        }
     }
 }

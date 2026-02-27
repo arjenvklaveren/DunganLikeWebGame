@@ -2,8 +2,8 @@ namespace DunganLikeWebGame.Objects.Enums
 {
     public enum PuckType
     {
-        Earth,
         Fire,
+        Earth,
         Water,
 
         OnePlaceHolder,

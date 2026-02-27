@@ -4,8 +4,8 @@ namespace DunganLikeWebGame.Interfaces
 {
     public interface IInventoryRepository
     {
-        public Task<IReadOnlyList<Puck>> GetAllUserPucks(User user);
-        public Task<Puck> CreatePuck(Puck puck);
-        public Task<Puck> AssignPuck(Puck puck, User user);
+        public Task<IReadOnlyList<PuckOwned>> GetAllUserPucks(User user);
+        public Task<PuckOwned> CreatePuck(PuckOwned puck);
+        public Task<PuckOwned> AssignPuck(PuckOwned puck, User user);
     }
 }

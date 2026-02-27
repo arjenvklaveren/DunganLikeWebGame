@@ -1,1 +1,54 @@
+@using DunganLikeWebGame.Entities
+@using DunganLikeWebGame.Interfaces
+
+@inject ILootCrateService lootCrateService;
+@inject ICurrentAuthUser authUser;
+
 <h3>LootCrates</h3>
+
+<div class="lootcrates-container">
+    @foreach(LootCrate lootCrate in lootCrates) 
+    {
+        <div 
+            class="lootcrate-box @(lootCrate == selectedLootCrate ? "selected" : "")"
+            @onclick="() => SelectLootCrate(lootCrate)">
+            <p>@lootCrate.Id</p>
+            <img src=@lootCrate.ImageUrl/>
+        </div>
+    }    
+</div>
+<button disabled="@(selectedLootCrate == null)" class="btn btn-primary" onclick="@OpenSelectedLootCrate">Open!!</button>
+
+
+
+@code {
+    List<LootCrate> lootCrates = new List<LootCrate>();
+    LootCrate? selectedLootCrate;
+
+    protected async override Task OnInitializedAsync()
+    {
+        await LoadLootCrates();
+    }
+
+    async Task LoadLootCrates() 
+    {
+        lootCrates = await lootCrateService.GetAllLootCrates();
+    }
+
+    void SelectLootCrate(LootCrate lootCrate)
+    {
+        if (selectedLootCrate == lootCrate)
+        {
+            selectedLootCrate = null;
+            return;
+        }
+
+        selectedLootCrate = lootCrate;
+    }
+
+    async Task OpenSelectedLootCrate() 
+    {
+        if (selectedLootCrate == null) return;
+        await lootCrateService.OpenLootCrate(selectedLootCrate.Id, (int)authUser.AuthUserId!);
+    }
+}

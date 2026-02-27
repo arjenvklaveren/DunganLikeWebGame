@@ -4,8 +4,7 @@ namespace DunganLikeWebGame.Entities
     {
         //Entity properties
         public int Id { get; set; }
-        public int ParticipantOneScore { get; set; }
-        public int ParticipantTwoScore { get; set; }
+        public bool Concluded { get; set; }
 
         public Objects.Enums.MatchType MatchType { get; set; }
 

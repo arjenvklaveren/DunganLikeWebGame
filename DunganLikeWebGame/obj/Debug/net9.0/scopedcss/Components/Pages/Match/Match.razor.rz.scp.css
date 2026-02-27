@@ -1,6 +1,7 @@
 .inventory-container[b-l1cdojkji4] {
   display: flex;
   flex-direction: row;
+  overflow: scroll;
 }
 .inventory-container .puck-container[b-l1cdojkji4] {
   border: solid 2px black;
@@ -10,4 +11,13 @@
 }
 .inventory-container .puck-container:hover[b-l1cdojkji4] {
   cursor: pointer;
+}
+
+.match-display-container[b-l1cdojkji4] {
+  display: flex;
+  flex-direction: row;
+}
+.match-display-container .participant-box[b-l1cdojkji4] {
+  flex: 1;
+  border: solid 1px;
 }

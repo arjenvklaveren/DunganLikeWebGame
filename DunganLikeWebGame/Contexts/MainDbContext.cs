@@ -5,15 +5,14 @@ namespace DunganLikeWebGame.Contexts
 {
     public class MainDbContext : DbContext
     {
-        public MainDbContext(DbContextOptions<MainDbContext> options) : base(options)
-        {
-
-        }
+        public MainDbContext(DbContextOptions<MainDbContext> options) : base(options) { }
 
         public DbSet<Account> Accounts { get; set; }
         public DbSet<User> Users { get; set; }
         public DbSet<Match> Matches { get; set; }
-        public DbSet<Puck> Pucks { get; set; }
+        public DbSet<LootCrate> LootCrates { get; set; }
+        public DbSet<PuckOwned> OwnedPucks { get; set; }
+        public DbSet<PuckLootCrate> LootCratePucks { get; set; }
         public DbSet<PuckDefinition> PuckDefinitions { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -47,10 +46,17 @@ namespace DunganLikeWebGame.Contexts
                 .OnDelete(DeleteBehavior.Cascade);
 
             //Puck
-            modelBuilder.Entity<Puck>()
+            modelBuilder.Entity<PuckOwned>()
                 .HasOne(d => d.PuckDefinition)
                 .WithMany()
                 .HasForeignKey(p => p.PuckDefinitionId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            //Lootcrate
+            modelBuilder.Entity<LootCrate>()
+                .HasMany(c => c.LootCratePucks)
+                .WithOne(p => p.LootCrate)
+                .HasForeignKey(p => p.LootCrateId)
                 .OnDelete(DeleteBehavior.Cascade);
         }
     }

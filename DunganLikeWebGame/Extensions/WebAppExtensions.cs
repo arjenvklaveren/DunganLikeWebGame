@@ -22,16 +22,13 @@ namespace DunganLikeWebGame.Extensions
                     var claims = new List<Claim>
                 {
                     new Claim(ClaimTypes.Name, loginDTO.Username),
-                    new Claim(ClaimTypes.NameIdentifier, loginDTO.Id!.ToString()!)
+                    new Claim(ClaimTypes.NameIdentifier, loginDTO.Id!.ToString()!),
                 };
 
                     var identity = new ClaimsIdentity(claims, "AuthCookie");
                     var principal = new ClaimsPrincipal(identity);
 
                     await httpContext.SignInAsync("AuthCookie", principal);
-
-                    //TEMP SETTING CURRENT USER (TODO, MOVE TO SERVER OR STORE USER OBJECT SOMEWHERE)
-                    AppConstants.CurrentTestUserId = (int)loginDTO.Id!;
 
                     return Results.Redirect("/");
                 }

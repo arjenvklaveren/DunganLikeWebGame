@@ -1,0 +1,18 @@
+.lootcrates-container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    .lootcrate-box {
+        border: solid 2px black;
+
+        &.selected {
+            border-color: red;
+        }
+
+        &:hover {
+            cursor: pointer;
+        }
+    }
+}

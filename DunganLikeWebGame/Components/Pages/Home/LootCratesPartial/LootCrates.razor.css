@@ -1,0 +1,15 @@
+.lootcrates-container {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.lootcrates-container .lootcrate-box {
+  border: solid 2px black;
+}
+.lootcrates-container .lootcrate-box.selected {
+  border-color: red;
+}
+.lootcrates-container .lootcrate-box:hover {
+  cursor: pointer;
+}

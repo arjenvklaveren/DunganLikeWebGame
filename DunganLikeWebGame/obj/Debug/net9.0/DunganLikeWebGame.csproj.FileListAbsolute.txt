@@ -190,5 +190,9 @@ D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\ob
 D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\scopedcss\Components\Layouts\Main\MainLayout.razor.rz.scp.css
 D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\scopedcss\Components\Layouts\Credentials\CredentialsLayout.razor.rz.scp.css
 D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\scopedcss\Components\Pages\Match\Match.razor.rz.scp.css
-D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\compressed\vh6ky1c5r3-uqomd8tu8n.gz
-D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\compressed\j7tiri8dol-uqomd8tu8n.gz
+D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\scopedcss\Components\Pages\Home\InventoryPartial\Inventory.razor.rz.scp.css
+D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\scopedcss\Components\Pages\Home\Home.razor.rz.scp.css
+D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\scopedcss\Components\Pages\Home\GeneralPartial\General.razor.rz.scp.css
+D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\scopedcss\Components\Pages\Home\LootCratesPartial\LootCrates.razor.rz.scp.css
+D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\compressed\vh6ky1c5r3-4c7hif7cs0.gz
+D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\compressed\j7tiri8dol-4c7hif7cs0.gz

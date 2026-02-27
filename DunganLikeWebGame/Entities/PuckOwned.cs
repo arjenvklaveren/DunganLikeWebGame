@@ -2,7 +2,7 @@ using DunganLikeWebGame.Objects.Enums;
 
 namespace DunganLikeWebGame.Entities
 {
-    public class Puck
+    public class PuckOwned
     {
         //Entity properties
         public int Id { get; set; }

@@ -2,29 +2,40 @@
 @using DunganLikeWebGame.Interfaces
 @inject IInventoryService inventoryService;
 
+@inject ICurrentAuthUser authUser;
+
 <h3>Inventory</h3>
 
+<div class="pucks-container">
 @if(userPucks != null) {
-    @foreach(Puck puck in userPucks) {
-        <div>
+    @foreach(PuckOwned puck in userPucks) {
+        <div class="puck-item">
             <p>@puck.PuckDefinition!.Name</p>
             <img src=@puck.PuckDefinition.ImageUrl/>
         </div>
     }
 }
 
+</div>
+
 @code {
 
-    List<Puck>? userPucks;
+    List<PuckOwned>? userPucks;
 
-    protected async override Task OnInitializedAsync()
+    protected override async Task OnAfterRenderAsync(bool firstRender)
     {
+        if (!firstRender) return;
+        if (authUser == null || authUser.AuthUserId == null) return;
+
         await LoadInventory();
+        StateHasChanged();
     }
 
     async Task LoadInventory(){
+        var UserId = authUser.AuthUserId;
+
         userPucks = await inventoryService.GetAllUserPucks(new Entities.User() {
-            Id = AppConstants.CurrentTestUserId,
+            Id = authUser.AuthUserId ?? 0,
             Rating = 1000
         });
     }

@@ -1,0 +1,12 @@
+.match-list-container .match-row {
+  background-color: white;
+}
+.match-list-container .match-row.your-turn {
+  background-color: red;
+}
+.match-list-container .match-row.their-turn {
+  background-color: blue;
+}
+.match-list-container .match-row.no-opponent {
+  background-color: green;
+}

@@ -1,0 +1,15 @@
+.pucks-container[b-itwk8qv4hf] {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  max-width: 100%;
+  height: auto;
+  flex-wrap: wrap;
+}
+.pucks-container .puck-item[b-itwk8qv4hf] {
+  margin: 2%;
+  max-width: 25%;
+}
+.pucks-container .puck-item img[b-itwk8qv4hf] {
+  width: 100%;
+}

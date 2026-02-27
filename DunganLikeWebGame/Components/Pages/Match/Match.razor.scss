@@ -1,6 +1,8 @@
 .inventory-container {
     display: flex;
     flex-direction: row;
+    overflow: scroll;
+
 
     .puck-container {
         border: solid 2px black;
@@ -12,5 +14,19 @@
         &:hover {
             cursor: pointer;
         }
+    }
+}
+
+.match-display-container {
+    display: flex;
+    flex-direction: row;
+
+    .participant-box {
+        flex: 1;
+        border: solid 1px;
+
+        .participant-one-box {}
+
+        .participant-two-box {}
     }
 }

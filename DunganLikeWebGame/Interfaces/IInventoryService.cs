@@ -4,6 +4,6 @@ namespace DunganLikeWebGame.Interfaces
 {
     public interface IInventoryService
     {
-        public Task<List<Puck>> GetAllUserPucks(User user);
+        public Task<List<PuckOwned>> GetAllUserPucks(User user);
     }
 }

@@ -13,6 +13,6 @@ namespace DunganLikeWebGame.Entities
         //Navigation properties
         public Match? Match { get; set; }
         public User? User { get; set; }
-        public Puck? UsedPuck { get; set; }
+        public PuckOwned? UsedPuck { get; set; }
     }
 }

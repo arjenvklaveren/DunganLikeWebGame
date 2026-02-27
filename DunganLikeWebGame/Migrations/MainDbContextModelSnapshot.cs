@@ -46,6 +46,29 @@ namespace DunganLikeWebGame.Migrations
                     b.ToTable("Accounts");
                 });
 
+            modelBuilder.Entity("DunganLikeWebGame.Entities.LootCrate", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Price")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("RewardAmount")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("LootCrates");
+                });
+
             modelBuilder.Entity("DunganLikeWebGame.Entities.Match", b =>
                 {
                     b.Property<int>("Id")
@@ -54,16 +77,13 @@ namespace DunganLikeWebGame.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<bool>("Concluded")
+                        .HasColumnType("boolean");
+
                     b.Property<int>("MatchType")
                         .HasColumnType("integer");
 
-                    b.Property<int>("ParticipantOneScore")
-                        .HasColumnType("integer");
-
                     b.Property<int>("ParticipantOneUserId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("ParticipantTwoScore")
                         .HasColumnType("integer");
 
                     b.Property<int?>("ParticipantTwoUserId")
@@ -106,29 +126,6 @@ namespace DunganLikeWebGame.Migrations
                     b.ToTable("Move");
                 });
 
-            modelBuilder.Entity("DunganLikeWebGame.Entities.Puck", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("OwnerId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("PuckDefinitionId")
-                        .HasColumnType("integer");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("OwnerId");
-
-                    b.HasIndex("PuckDefinitionId");
-
-                    b.ToTable("Pucks");
-                });
-
             modelBuilder.Entity("DunganLikeWebGame.Entities.PuckDefinition", b =>
                 {
                     b.Property<int>("Id")
@@ -154,6 +151,55 @@ namespace DunganLikeWebGame.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("PuckDefinitions");
+                });
+
+            modelBuilder.Entity("DunganLikeWebGame.Entities.PuckLootCrate", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("LootCrateId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("OddsTickets")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("PuckDefinitionId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LootCrateId");
+
+                    b.HasIndex("PuckDefinitionId");
+
+                    b.ToTable("LootCratePucks");
+                });
+
+            modelBuilder.Entity("DunganLikeWebGame.Entities.PuckOwned", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("OwnerId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("PuckDefinitionId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OwnerId");
+
+                    b.HasIndex("PuckDefinitionId");
+
+                    b.ToTable("OwnedPucks");
                 });
 
             modelBuilder.Entity("DunganLikeWebGame.Entities.User", b =>
@@ -206,7 +252,7 @@ namespace DunganLikeWebGame.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("DunganLikeWebGame.Entities.Puck", "UsedPuck")
+                    b.HasOne("DunganLikeWebGame.Entities.PuckOwned", "UsedPuck")
                         .WithMany()
                         .HasForeignKey("UsedPuckId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -225,7 +271,26 @@ namespace DunganLikeWebGame.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("DunganLikeWebGame.Entities.Puck", b =>
+            modelBuilder.Entity("DunganLikeWebGame.Entities.PuckLootCrate", b =>
+                {
+                    b.HasOne("DunganLikeWebGame.Entities.LootCrate", "LootCrate")
+                        .WithMany("LootCratePucks")
+                        .HasForeignKey("LootCrateId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DunganLikeWebGame.Entities.PuckDefinition", "PuckDefinition")
+                        .WithMany()
+                        .HasForeignKey("PuckDefinitionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("LootCrate");
+
+                    b.Navigation("PuckDefinition");
+                });
+
+            modelBuilder.Entity("DunganLikeWebGame.Entities.PuckOwned", b =>
                 {
                     b.HasOne("DunganLikeWebGame.Entities.User", "Owner")
                         .WithMany("Pucks")
@@ -253,6 +318,11 @@ namespace DunganLikeWebGame.Migrations
                         .IsRequired();
 
                     b.Navigation("Account");
+                });
+
+            modelBuilder.Entity("DunganLikeWebGame.Entities.LootCrate", b =>
+                {
+                    b.Navigation("LootCratePucks");
                 });
 
             modelBuilder.Entity("DunganLikeWebGame.Entities.Match", b =>

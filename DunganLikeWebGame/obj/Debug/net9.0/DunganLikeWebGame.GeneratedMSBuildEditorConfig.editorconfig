@@ -47,10 +47,6 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xFcnJvci5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Projects/Programming/Web/SkillProjects/DunganLikeWebGame/DunganLikeWebGame/Components/Pages/Home/OverviewPartial/Overview.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xIb21lXE92ZXJ2aWV3UGFydGlhbFxPdmVydmlldy5yYXpvcg==
-build_metadata.AdditionalFiles.CssScope = 
-
 [D:/Projects/Programming/Web/SkillProjects/DunganLikeWebGame/DunganLikeWebGame/Components/Routes.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xSb3V0ZXMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
@@ -86,6 +82,10 @@ build_metadata.AdditionalFiles.CssScope = b-itwk8qv4hf
 [D:/Projects/Programming/Web/SkillProjects/DunganLikeWebGame/DunganLikeWebGame/Components/Pages/Home/LootCratesPartial/LootCrates.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xIb21lXExvb3RDcmF0ZXNQYXJ0aWFsXExvb3RDcmF0ZXMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-cefu92xa9u
+
+[D:/Projects/Programming/Web/SkillProjects/DunganLikeWebGame/DunganLikeWebGame/Components/Pages/Home/OverviewPartial/Overview.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xIb21lXE92ZXJ2aWV3UGFydGlhbFxPdmVydmlldy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-j90xoq7vsu
 
 [D:/Projects/Programming/Web/SkillProjects/DunganLikeWebGame/DunganLikeWebGame/Components/Pages/Match/Match.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xNYXRjaFxNYXRjaC5yYXpvcg==

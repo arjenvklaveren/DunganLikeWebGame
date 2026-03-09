@@ -99,7 +99,16 @@ main[b-3g7gz7ij0o] {
 
 main[b-5odmtps538] {
   flex: 1;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
   max-width: 100%;
+}
+
+.content[b-5odmtps538] {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .sidebar[b-5odmtps538] {
@@ -158,10 +167,6 @@ main[b-5odmtps538] {
     text-align: right;
     width: 0;
   }
-  .top-row[b-5odmtps538], article[b-5odmtps538] {
-    padding-left: 2rem !important;
-    padding-right: 2rem !important;
-  }
 }
 #blazor-error-ui[b-5odmtps538] {
   color-scheme: light only;
@@ -184,17 +189,129 @@ main[b-5odmtps538] {
   top: 0.5rem;
 }
 /* _content/DunganLikeWebGame/Components/Pages/Home/GeneralPartial/General.razor.rz.scp.css */
-.match-list-container .match-row[b-surnl27bv3] {
-  background-color: white;
+.general-page[b-surnl27bv3] {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #f6f7f9;
+  color: #2a2a2a;
 }
-.match-list-container .match-row.your-turn[b-surnl27bv3] {
-  background-color: red;
+
+/* --- Main layout --- */
+.general-content[b-surnl27bv3] {
+  flex: 1;
+  display: flex;
+  gap: 24px;
+  padding: 20px;
+  overflow: hidden;
 }
-.match-list-container .match-row.their-turn[b-surnl27bv3] {
-  background-color: blue;
+
+/* LEFT SIDE */
+.match-section[b-surnl27bv3] {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
-.match-list-container .match-row.no-opponent[b-surnl27bv3] {
-  background-color: green;
+
+.match-title[b-surnl27bv3] {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.match-list-container[b-surnl27bv3] {
+  flex: 1;
+  background: #ffffff;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  overflow-y: auto;
+}
+
+/* match row */
+.match-row[b-surnl27bv3] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #d9d9d9;
+  font-size: 15px;
+}
+.match-row:last-child[b-surnl27bv3] {
+  border-bottom: none;
+}
+.match-row a[b-surnl27bv3] {
+  text-decoration: none;
+}
+.match-row.your-turn[b-surnl27bv3] {
+  background: #e8f7ee;
+  font-weight: 500;
+}
+.match-row.their-turn[b-surnl27bv3] {
+  background: #eef2f8;
+}
+.match-row.no-opponent[b-surnl27bv3] {
+  background: #f7f7f7;
+  color: #777;
+}
+
+/* RIGHT SIDE */
+.right-panel[b-surnl27bv3] {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* leaderboard */
+.leaderboard-title[b-surnl27bv3] {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.leaderboard-list-container[b-surnl27bv3] {
+  background: #ffffff;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* exactly 5 rows */
+.leader-user-row[b-surnl27bv3] {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #d9d9d9;
+  font-size: 15px;
+}
+.leader-user-row:last-child[b-surnl27bv3] {
+  border-bottom: none;
+}
+
+/* rating */
+.current-rating[b-surnl27bv3] {
+  margin-top: 20px;
+  font-size: 15px;
+  color: #666;
+}
+
+/* new match button */
+.new-match-btn[b-surnl27bv3] {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  padding: 14px 26px;
+  font-size: 18px;
+  border: none;
+  border-radius: 6px;
+  background: #4c6ef5;
+  color: white;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.new-match-btn:hover[b-surnl27bv3] {
+  background: rgb(37.3587301587, 78.6984126984, 242.8412698413);
 }
 /* _content/DunganLikeWebGame/Components/Pages/Home/Home.razor.rz.scp.css */
 .mud-tab-panel[b-tpe2l53apk] {
@@ -231,6 +348,10 @@ main[b-5odmtps538] {
 }
 .lootcrates-container .lootcrate-box:hover[b-cefu92xa9u] {
   cursor: pointer;
+}
+/* _content/DunganLikeWebGame/Components/Pages/Home/OverviewPartial/Overview.razor.rz.scp.css */
+h3[b-j90xoq7vsu] {
+  color: red;
 }
 /* _content/DunganLikeWebGame/Components/Pages/Match/Match.razor.rz.scp.css */
 .inventory-container[b-l1cdojkji4] {

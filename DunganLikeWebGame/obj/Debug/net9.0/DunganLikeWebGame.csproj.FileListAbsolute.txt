@@ -18,7 +18,6 @@ D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\ob
 D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\rjsmcshtml.dswa.cache.json
 D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\scopedcss\bundle\DunganLikeWebGame.styles.css
 D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\scopedcss\projectbundle\DunganLikeWebGame.bundle.scp.css
-D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\compressed\l6x9nn91or-khy4lop6wu.gz
 D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\compressed\6stjczbeh2-bqjiyaj88i.gz
 D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\compressed\hf3sccy1kz-c2jlpeoesf.gz
 D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\compressed\app343rwlf-erw9l3u2r3.gz
@@ -194,5 +193,7 @@ D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\ob
 D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\scopedcss\Components\Pages\Home\Home.razor.rz.scp.css
 D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\scopedcss\Components\Pages\Home\GeneralPartial\General.razor.rz.scp.css
 D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\scopedcss\Components\Pages\Home\LootCratesPartial\LootCrates.razor.rz.scp.css
-D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\compressed\vh6ky1c5r3-4c7hif7cs0.gz
-D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\compressed\j7tiri8dol-4c7hif7cs0.gz
+D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\scopedcss\Components\Pages\Home\OverviewPartial\Overview.razor.rz.scp.css
+D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\compressed\l6x9nn91or-2dg0dmuea9.gz
+D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\compressed\vh6ky1c5r3-exv8diozqh.gz
+D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\compressed\j7tiri8dol-exv8diozqh.gz

@@ -6,26 +6,57 @@
 @inject IUserService userService;
 @inject ICurrentAuthUser authUser;
 
-<h3>General</h3>
-<button onclick="@EstablishMatch">Establish Match</button>
+<div class="general-page">
 
-<div class="match-list-container">
-    @foreach(Match match in matches) {
-        <div class="match-row @TurnClass(match)">
-            <p>Match: @match.Id</p>
-            <a class="btn btn-secondary" href="/match/@match.Id">Open</a>
-            <hr>
-        </div>
-    }
-</div>
+    <div class="general-content">
 
-<div class="leaderboard-list-container">
-    @foreach(User leaderUser in leaderUsers)
-    {
-        <div class="leader-user-row">
-            <span>@leaderUser.Id | @leaderUser.Rating</span>
+        <div class="match-section">
+
+            <div class="match-title">
+                Current Matches (@matches.Count / 20)
+            </div>
+
+            <div class="match-list-container">
+                @foreach (Match match in matches)
+                {
+                    <div class="match-row @TurnClass(match)">
+                        <span>Match @match.Id</span>
+                        <a class="btn btn-secondary" href="/match/@match.Id">Play</a>
+                    </div>
+                }
+            </div>
+
         </div>
-    }
+
+
+        <div class="right-panel">
+
+            <div class="leaderboard-title">
+                Leaderboard
+            </div>
+
+            <div class="leaderboard-list-container">
+                @foreach (User leaderUser in leaderUsers)
+                {
+                    <div class="leader-user-row">
+                        <span>@leaderUser.Id</span>
+                        <span>@leaderUser.Rating</span>
+                    </div>
+                }
+            </div>
+
+            <div class="current-rating">
+                Current rating: @authUser.AuthUserId
+            </div>
+
+            <button class="new-match-btn" @onclick="EstablishMatch">
+                New Match
+            </button>
+
+        </div>
+
+    </div>
+
 </div>
 
 

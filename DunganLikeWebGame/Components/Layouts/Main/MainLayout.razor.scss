@@ -6,7 +6,16 @@
 
 main {
     flex: 1;
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
     max-width: 100%;
+}
+
+.content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 .sidebar {
@@ -72,8 +81,8 @@ main {
     }
 
     .top-row, article {
-        padding-left: 2rem !important;
-        padding-right: 2rem !important;
+        // padding-left: 2rem !important;
+        // padding-right: 2rem !important;
     }
 }
 

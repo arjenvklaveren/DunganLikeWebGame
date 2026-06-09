@@ -1,0 +1,78 @@
+[
+  {
+    "ContainingType": "DunganLikeWebGame.Extensions.WebAppExtensions\u002B\u003C\u003Ec",
+    "Method": "\u003CMapMinimalApiEndpoints\u003Eb__0_0",
+    "RelativePath": "api/login",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "loginDTO",
+        "Type": "DunganLikeWebGame.Objects.DTOs.LoginDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "DunganLikeWebGame.Extensions.WebAppExtensions\u002B\u003C\u003Ec",
+    "Method": "\u003CMapMinimalApiEndpoints\u003Eb__0_1",
+    "RelativePath": "api/logout",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "DunganLikeWebGame.Extensions.WebAppExtensions\u002B\u003C\u003Ec",
+    "Method": "\u003CMapMinimalApiEndpoints\u003Eb__0_2",
+    "RelativePath": "api/test",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.String",
+        "MediaTypes": [
+          "text/plain"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "DunganLikeWebGame.Controllers.TestController",
+    "Method": "TestCreateAccount",
+    "RelativePath": "api/Test/TestCreate",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "DunganLikeWebGame.Controllers.TestController",
+    "Method": "TestLoginAccount",
+    "RelativePath": "api/Test/TestLogin",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  }
+]

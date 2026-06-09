@@ -194,6 +194,7 @@ D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\ob
 D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\scopedcss\Components\Pages\Home\GeneralPartial\General.razor.rz.scp.css
 D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\scopedcss\Components\Pages\Home\LootCratesPartial\LootCrates.razor.rz.scp.css
 D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\scopedcss\Components\Pages\Home\OverviewPartial\Overview.razor.rz.scp.css
-D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\compressed\l6x9nn91or-2dg0dmuea9.gz
-D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\compressed\vh6ky1c5r3-exv8diozqh.gz
-D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\compressed\j7tiri8dol-exv8diozqh.gz
+D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\compressed\l6x9nn91or-vrwzeoylpd.gz
+D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\compressed\vh6ky1c5r3-6fxe4hrmq5.gz
+D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\compressed\j7tiri8dol-6fxe4hrmq5.gz
+D:\Projects\Programming\Web\SkillProjects\DunganLikeWebGame\DunganLikeWebGame\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt

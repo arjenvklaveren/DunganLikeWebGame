@@ -1,4 +1,5 @@
 @using DunganLikeWebGame.Entities
+@using DunganLikeWebGame.Extensions;
 @using DunganLikeWebGame.Interfaces
 @using System.Linq;
 
@@ -21,7 +22,12 @@
                 {
                     <div class="match-row @TurnClass(match)">
                         <span>Match @match.Id</span>
-                        <a class="btn btn-secondary" href="/match/@match.Id">Play</a>
+
+                        @if (match.IsMatchCurrentTurnOfUser(authUser.AuthUserId))
+                        {
+                            <a class="btn btn-secondary" href="/match/@match.Id">Play</a>
+                        }
+
                     </div>
                 }
             </div>

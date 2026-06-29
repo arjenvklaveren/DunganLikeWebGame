@@ -3,8 +3,12 @@
   "WorkspaceRootPath": "D:\\Projects\\Programming\\Web\\SkillProjects\\DunganLikeWebGame\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{7D9B7619-A597-41F2-89EA-F5BA7C092DB6}|DunganLikeWebGame\\DunganLikeWebGame.csproj|d:\\projects\\programming\\web\\skillprojects\\dunganlikewebgame\\dunganlikewebgame\\dunganlikewebgame.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
-      "RelativeMoniker": "D:0:0:{7D9B7619-A597-41F2-89EA-F5BA7C092DB6}|DunganLikeWebGame\\DunganLikeWebGame.csproj|solutionrelative:dunganlikewebgame\\dunganlikewebgame.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+      "AbsoluteMoniker": "D:0:0:{1649DC6D-6AFC-46B2-9951-737DC9A851BE}|DunganLikeWebGame_Tests\\DunganLikeWebGame_Tests.csproj|d:\\projects\\programming\\web\\skillprojects\\dunganlikewebgame\\dunganlikewebgame_tests\\tests\\matchservicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1649DC6D-6AFC-46B2-9951-737DC9A851BE}|DunganLikeWebGame_Tests\\DunganLikeWebGame_Tests.csproj|solutionrelative:dunganlikewebgame_tests\\tests\\matchservicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D9B7619-A597-41F2-89EA-F5BA7C092DB6}|DunganLikeWebGame\\DunganLikeWebGame.csproj|d:\\projects\\programming\\web\\skillprojects\\dunganlikewebgame\\dunganlikewebgame\\services\\matchservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D9B7619-A597-41F2-89EA-F5BA7C092DB6}|DunganLikeWebGame\\DunganLikeWebGame.csproj|solutionrelative:dunganlikewebgame\\services\\matchservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -14,19 +18,36 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "DunganLikeWebGame",
-              "DocumentMoniker": "D:\\Projects\\Programming\\Web\\SkillProjects\\DunganLikeWebGame\\DunganLikeWebGame\\DunganLikeWebGame.csproj",
-              "RelativeDocumentMoniker": "DunganLikeWebGame\\DunganLikeWebGame.csproj",
-              "ToolTip": "D:\\Projects\\Programming\\Web\\SkillProjects\\DunganLikeWebGame\\DunganLikeWebGame\\DunganLikeWebGame.csproj",
-              "RelativeToolTip": "DunganLikeWebGame\\DunganLikeWebGame.csproj",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-02-12T13:35:02.097Z",
+              "Title": "MatchServiceTests.cs",
+              "DocumentMoniker": "D:\\Projects\\Programming\\Web\\SkillProjects\\DunganLikeWebGame\\DunganLikeWebGame_Tests\\Tests\\MatchServiceTests.cs",
+              "RelativeDocumentMoniker": "DunganLikeWebGame_Tests\\Tests\\MatchServiceTests.cs",
+              "ToolTip": "D:\\Projects\\Programming\\Web\\SkillProjects\\DunganLikeWebGame\\DunganLikeWebGame_Tests\\Tests\\MatchServiceTests.cs",
+              "RelativeToolTip": "DunganLikeWebGame_Tests\\Tests\\MatchServiceTests.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-09T12:40:08.9Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MatchService.cs",
+              "DocumentMoniker": "D:\\Projects\\Programming\\Web\\SkillProjects\\DunganLikeWebGame\\DunganLikeWebGame\\Services\\MatchService.cs",
+              "RelativeDocumentMoniker": "DunganLikeWebGame\\Services\\MatchService.cs",
+              "ToolTip": "D:\\Projects\\Programming\\Web\\SkillProjects\\DunganLikeWebGame\\DunganLikeWebGame\\Services\\MatchService.cs",
+              "RelativeToolTip": "DunganLikeWebGame\\Services\\MatchService.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-09T12:30:33.267Z",
               "EditorCaption": ""
             }
           ]

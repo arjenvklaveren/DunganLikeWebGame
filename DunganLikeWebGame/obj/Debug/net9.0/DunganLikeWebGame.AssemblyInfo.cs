@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DunganLikeWebGame")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+14428aec2e5384a82e3cf064678d1354a588e678")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bfbf5ea96baf273c3709ba6cc7c6b2ee3a70509d")]
 [assembly: System.Reflection.AssemblyProductAttribute("DunganLikeWebGame")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DunganLikeWebGame")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

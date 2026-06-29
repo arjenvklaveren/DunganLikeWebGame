@@ -5,6 +5,8 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DunganLikeWebGame", "DunganLikeWebGame\DunganLikeWebGame.csproj", "{7D9B7619-A597-41F2-89EA-F5BA7C092DB6}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DunganLikeWebGame_Tests", "DunganLikeWebGame_Tests\DunganLikeWebGame_Tests.csproj", "{1649DC6D-6AFC-46B2-9951-737DC9A851BE}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,8 +29,23 @@ Global
 		{7D9B7619-A597-41F2-89EA-F5BA7C092DB6}.Release|x64.Build.0 = Release|Any CPU
 		{7D9B7619-A597-41F2-89EA-F5BA7C092DB6}.Release|x86.ActiveCfg = Release|Any CPU
 		{7D9B7619-A597-41F2-89EA-F5BA7C092DB6}.Release|x86.Build.0 = Release|Any CPU
+		{1649DC6D-6AFC-46B2-9951-737DC9A851BE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1649DC6D-6AFC-46B2-9951-737DC9A851BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1649DC6D-6AFC-46B2-9951-737DC9A851BE}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{1649DC6D-6AFC-46B2-9951-737DC9A851BE}.Debug|x64.Build.0 = Debug|Any CPU
+		{1649DC6D-6AFC-46B2-9951-737DC9A851BE}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{1649DC6D-6AFC-46B2-9951-737DC9A851BE}.Debug|x86.Build.0 = Debug|Any CPU
+		{1649DC6D-6AFC-46B2-9951-737DC9A851BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1649DC6D-6AFC-46B2-9951-737DC9A851BE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1649DC6D-6AFC-46B2-9951-737DC9A851BE}.Release|x64.ActiveCfg = Release|Any CPU
+		{1649DC6D-6AFC-46B2-9951-737DC9A851BE}.Release|x64.Build.0 = Release|Any CPU
+		{1649DC6D-6AFC-46B2-9951-737DC9A851BE}.Release|x86.ActiveCfg = Release|Any CPU
+		{1649DC6D-6AFC-46B2-9951-737DC9A851BE}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {23558437-279B-4F84-A3A3-0A7D09A90202}
 	EndGlobalSection
 EndGlobal
